@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   SupportAI — Design System Tokens
+   Philosophy: "Calm Surface, Sharp Signal"
+   - Near-monochrome slate canvas with layered elevation
+   - A single confident violet-indigo accent for actions/focus
+   - Color reserved almost entirely for meaning (status/priority)
+   ============================================================ */
+
+@layer base {
+  /* ---------- Light theme (first-class peer) ---------- */
+  :root {
+    --background: 210 40% 99%;
+    --foreground: 224 32% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 32% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 32% 10%;
+
+    --primary: 256 84% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 18% 95%;
+    --secondary-foreground: 224 32% 16%;
+
+    --muted: 220 18% 95%;
+    --muted-foreground: 220 9% 43%;
+
+    --accent: 220 18% 95%;
+    --accent-foreground: 224 32% 16%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 58% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 30 88% 42%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 213 82% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 16% 88%;
+    --input: 220 16% 86%;
+    --ring: 256 84% 58%;
+
+    --radius: 0.75rem;
+  }
+
+  /* ---------- Dark theme (primary target) ---------- */
+  .dark {
+    --background: 224 32% 6%;
+    --foreground: 213 31% 95%;
+
+    --card: 224 27% 9%;
+    --card-foreground: 213 31% 95%;
+
+    --popover: 224 26% 11%;
+    --popover-foreground: 213 31% 95%;
+
+    --primary: 256 90% 67%;
+    --primary-foreground: 256 60% 99%;
+
+    --secondary: 223 22% 15%;
+    --secondary-foreground: 213 31% 95%;
+
+    --muted: 223 20% 14%;
+    --muted-foreground: 219 14% 64%;
+
+    --accent: 223 22% 17%;
+    --accent-foreground: 213 31% 95%;
+
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 56% 50%;
+    --success-foreground: 152 60% 8%;
+
+    --warning: 37 94% 60%;
+    --warning-foreground: 38 92% 8%;
+
+    --info: 213 92% 65%;
+    --info-foreground: 213 60% 8%;
+
+    --border: 223 16% 18%;
+    --input: 223 16% 20%;
+    --ring: 256 90% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "cv11" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tabular, slashed-zero numerics for IDs, counts and timestamps */
+  .nums {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  /* Consistent, accessible focus ring across custom interactive elements */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* ---------- Custom scrollbar ---------- */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-muted-foreground/25;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/40;
+  background-clip: content-box;
+}
+
+/* ============================================================
+   Component-level utilities
+   ============================================================ */
+
+@layer components {
+  /* Frosted, layered surface used for floating panels */
+  .surface-glass {
+    @apply bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60;
+  }
+
+  /* Kanban drag overlay */
+  .kanban-card-dragging {
+    @apply opacity-60 ring-2 ring-primary shadow-2xl;
+  }
+}
+
+/* ============================================================
+   AI message (markdown-ish) styling
+   ============================================================ */
+
+.ai-message {
+  @apply text-sm leading-relaxed;
+}
+
+.ai-message pre {
+  @apply my-3 overflow-x-auto rounded-lg border border-border bg-muted/60 p-3 font-mono text-[0.8125rem];
+}
+
+.ai-message code {
+  @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.8125rem];
+}
+
+.ai-message pre code {
+  @apply border-0 bg-transparent p-0;
+}
+
+.ai-message strong {
+  @apply font-semibold text-foreground;
+}
+
+.ai-message ul {
+  @apply my-2 list-disc space-y-1 pl-5;
+}
+
+.ai-message ol {
+  @apply my-2 list-decimal space-y-1 pl-5;
+}
+
+.ai-message h1,
+.ai-message h2,
+.ai-message h3 {
+  @apply mb-1 mt-4 font-semibold tracking-tight text-foreground;
+}
+
+.ai-message a {
+  @apply font-medium text-primary underline-offset-4 hover:underline;
+}
+
+/* Streaming caret for token-by-token AI reveal */
+.ai-caret::after {
+  content: "";
+  @apply ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-primary;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Accessibility: honor reduced-motion globally
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
