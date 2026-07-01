@@ -13,8 +13,15 @@ mock/real data abstraction so it runs end-to-end with zero external services.
 - **State:** Zustand (atomic selectors)
 - **Drag & drop:** dnd-kit (agent Kanban board)
 - **Backend (real mode):** Supabase (auth, Postgres, realtime, pgvector)
-- **AI:** LangChain v1 + OpenAI (semantic KB search + ticket triage)
+- **AI:** LangChain v1 + OpenAI **or** a fully local **Ollama** stack (`gemma3:4b` + `nomic-embed-text`) — no API key required
 - **Billing:** Stripe (subscriptions + one-time ticket boosts)
+
+## Highlights
+
+- **Cinematic marketing landing page** (`/`) with a full-bleed 4K hero, live product story, pricing, and FAQ — all built on the same design tokens as the app.
+- **Zero-config demo:** runs end-to-end in mock mode with no external services.
+- **Swappable AI provider:** flip `AI_PROVIDER` between `openai` and `ollama`.
+- **Real-time agent Kanban** with drag-and-drop, SLAs, and priority signalling.
 
 ## Getting started
 
@@ -72,6 +79,26 @@ Services in `src/lib/services/` (`ticketService`, `aiService`, `authService`,
 `billingService`) route between in-memory **mock** implementations and **real**
 Supabase/OpenAI/Stripe implementations based on `NEXT_PUBLIC_USE_MOCK_DATA`. The
 same UI runs against either.
+
+## Deployment
+
+The app is deployed on **Vercel** and runs in mock mode out of the box, so the
+live demo needs no backend.
+
+```bash
+npm i -g vercel
+vercel        # preview deploy
+vercel --prod # production deploy
+```
+
+For real data, add the Supabase / Stripe / AI environment variables in the Vercel
+project settings. To run AI locally with **Ollama**:
+
+```bash
+ollama pull gemma3:4b
+ollama pull nomic-embed-text
+# then set AI_PROVIDER=ollama and NEXT_PUBLIC_USE_MOCK_DATA=false
+```
 
 ## License
 
